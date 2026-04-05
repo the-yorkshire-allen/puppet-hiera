@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  editor:
+    build: .
+    image: puppet-hiera-editor:latest
+    container_name: puppet-hiera-editor
+    restart: unless-stopped
+    ports:
+      - "80:8443"
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-puppetadmin}
+    volumes:
+      - /opt/hiera-data:/opt/hiera-data

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puppet Hiera Editor</title>
+    <meta name="description" content="A modern, highly dynamic web interface for editing Puppet Hiera YAML configurations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Hiera Editor</h1>
+                <p>YAML Config Manager</p>
+            </div>
+            <nav class="file-list" id="fileList">
+                <div class="loading-spinner"></div>
+                <!-- Files injected via JS -->
+            </nav>
+        </aside>
+
+        <!-- Main Content Workspace -->
+        <main class="workspace">
+            <!-- Top Navigation Bar -->
+            <header class="topbar glass">
+                <div class="file-info">
+                    <h2 id="currentFileTitle">Select a File</h2>
+                    <span id="fileStatus" class="status-badge hidden">Unsaved Changes</span>
+                </div>
+                
+                <div class="toolbar-actions">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="searchInput" placeholder="Filter keys or values..." disabled>
+                    </div>
+                    <button id="addBtn" class="btn btn-secondary" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Pair
+                    </button>
+                    <button id="saveBtn" class="btn btn-primary" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        Save YAML
+                    </button>
+                    <button id="testCatalogBtn" class="btn btn-accent" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        Test Catalog
+                    </button>
+                </div>
+            </header>
+
+            <!-- Data Table Area -->
+            <div class="data-container">
+                <div id="welcomeMessage" class="welcome-screen">
+                    <div class="welcome-icon">📄</div>
+                    <h3>No File Selected</h3>
+                    <p>Please select a YAML file from the sidebar to begin editing key-value configurations.</p>
+                </div>
+
+                <div id="editorArea" class="editor-area hidden">
+                    <div class="tree-header">
+                        <div class="col-key">Key Hierarchy</div>
+                        <div class="col-value">Value Data</div>
+                        <div class="col-actions">Actions</div>
+                    </div>
+                    <div id="hieraTreeRoot" class="hiera-tree">
+                        <!-- Nested items injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="login-modal hidden">
+        <div class="login-glass">
+            <h2>Hiera Editor</h2>
+            <p>Authentication Required</p>
+            <form id="loginForm">
+                <input type="password" id="adminPassword" placeholder="Enter Admin Password" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 16px;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

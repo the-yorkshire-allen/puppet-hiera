@@ -1,0 +1,13 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+hiera-editor
+
+# Test scripts and temporary deployment files
+deploy.ps1
+
+# Hiera data test folder
+/hieradata/
